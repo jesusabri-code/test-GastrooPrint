@@ -1,0 +1,9 @@
+{
+  "name": "gastroo-print-test",
+  "version": "1.0.0",
+  "description": "Demo de integración Gastroo Print Client",
+  "scripts": {
+    "dev": "python -m http.server 3000",
+    "build": "echo 'Static site - no build needed'"
+  }
+}
