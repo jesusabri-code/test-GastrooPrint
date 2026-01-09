@@ -195,11 +195,11 @@
 </head>
 <body>
     <div class="container">
-        <h1>🧪 Prueba de Integración</h1>
+        <h1>Prueba de Integración</h1>
         <p class="subtitle">Gastroo Print Client - Demo de Conexión</p>
 
         <div class="alert">
-            <strong>⚠️ Requisitos previos:</strong>
+            <strong>Requisitos previos:</strong>
             <p>1. Tener Gastroo Print Server instalado y ejecutándose en tu PC</p>
             <p>2. El servidor debe estar corriendo en <code>localhost:9191</code></p>
             <p>3. Tu dominio debe estar autorizado en la configuración del servidor</p>
@@ -211,13 +211,13 @@
         </div>
 
         <div class="card">
-            <h3>1️⃣ Conexión</h3>
+            <h3>Conexión</h3>
             <button id="btnConnect">Conectar a Gastroo Print Server</button>
             <button id="btnDisconnect" class="secondary" disabled>Desconectar</button>
         </div>
 
         <div class="card">
-            <h3>2️⃣ Impresión de Prueba</h3>
+            <h3>Impresión de Prueba</h3>
             <textarea id="textArea" rows="4" placeholder="Escribe algo para imprimir...">Hola desde la aplicación de prueba!
 Este es un test de impresión directa.
 Integrado con Gastroo Print.</textarea>
@@ -225,16 +225,16 @@ Integrado con Gastroo Print.</textarea>
                 <option>Selecciona una impresora...</option>
             </select>
             <button id="btnGetPrinters" disabled>Obtener Impresoras</button>
-            <button id="btnPrint" disabled>🖨️ Imprimir Texto</button>
+            <button id="btnPrint" disabled>Imprimir Texto</button>
         </div>
 
         <div class="card">
-            <h3>3️⃣ Ticket Térmico de Ejemplo</h3>
-            <button id="btnPrintReceipt" disabled>🎫 Imprimir Ticket de Prueba</button>
+            <h3>Ticket Térmico de Ejemplo</h3>
+            <button id="btnPrintReceipt" disabled>Imprimir Ticket de Prueba</button>
         </div>
 
         <div class="card">
-            <h3>📋 Log de Eventos</h3>
+            <h3>Log de Eventos</h3>
             <div id="log"></div>
         </div>
     </div>
@@ -297,9 +297,9 @@ Integrado con Gastroo Print.</textarea>
             try {
                 log('Conectando al servidor Gastroo Print...');
                 await printer.connect();
-                log('✅ Conectado exitosamente', 'success');
+                log('Conectado exitosamente', 'success');
             } catch (error) {
-                log('❌ Error al conectar: ' + error.message, 'error');
+                log('Error al conectar: ' + error.message, 'error');
             }
         });
 
@@ -322,9 +322,9 @@ Integrado con Gastroo Print.</textarea>
                 });
 
                 printerSelect.disabled = false;
-                log(`✅ ${response.printers.length} impresoras encontradas`, 'success');
+                log(`${response.printers.length} impresoras encontradas`, 'success');
             } catch (error) {
-                log('❌ Error: ' + error.message, 'error');
+                log('Error: ' + error.message, 'error');
             }
         });
 
@@ -332,7 +332,7 @@ Integrado con Gastroo Print.</textarea>
             try {
                 const text = textArea.value;
                 if (!text.trim()) {
-                    log('❌ Escribe algo para imprimir', 'error');
+                    log('Escribe algo para imprimir', 'error');
                     return;
                 }
 
@@ -342,9 +342,9 @@ Integrado con Gastroo Print.</textarea>
                     : null;
 
                 await printer.printText(text, selectedPrinter);
-                log('✅ Texto enviado a impresión', 'success');
+                log('Texto enviado a impresión', 'success');
             } catch (error) {
-                log('❌ Error al imprimir: ' + error.message, 'error');
+                log('Error al imprimir: ' + error.message, 'error');
             }
         });
 
@@ -374,9 +374,9 @@ Integrado con Gastroo Print.</textarea>
                 );
 
                 await printer.printThermalReceipt(receiptData);
-                log('✅ Ticket enviado a impresión', 'success');
+                log('Ticket enviado a impresión', 'success');
             } catch (error) {
-                log('❌ Error al imprimir ticket: ' + error.message, 'error');
+                log('Error al imprimir ticket: ' + error.message, 'error');
             }
         });
 
@@ -386,7 +386,7 @@ Integrado con Gastroo Print.</textarea>
             try {
                 await printer.connect();
             } catch (error) {
-                log('ℹ️ Servidor no disponible. Haz clic en "Conectar" cuando esté listo.', 'info');
+                log('Servidor no disponible. Haz clic en "Conectar" cuando esté listo.', 'info');
             }
         });
     </script>
