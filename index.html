@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Gastroo Print - Integración</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .status {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-dot.connected {
+            background: #48bb78;
+            box-shadow: 0 0 0 4px rgba(72, 187, 120, 0.2);
+        }
+
+        .status-dot.disconnected {
+            background: #f56565;
+        }
+
+        .card {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: #2d3748;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 8px 0;
+        }
+
+        button:hover:not(:disabled) {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        button.secondary {
+            background: #edf2f7;
+            color: #4a5568;
+        }
+
+        button.secondary:hover:not(:disabled) {
+            background: #e2e8f0;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            margin: 10px 0;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        #log {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .log-entry {
+            margin: 4px 0;
+            padding: 2px 0;
+        }
+
+        .log-entry.error {
+            color: #fc8181;
+        }
+
+        .log-entry.success {
+            color: #9ae6b4;
+        }
+
+        .log-time {
+            color: #a0aec0;
+            margin-right: 8px;
+        }
+
+        .alert {
+            background: #fff5f5;
+            border-left: 4px solid #f56565;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert p {
+            color: #c53030;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .alert strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Prueba de Integración</h1>
+        <p class="subtitle">Gastroo Print Client - Demo de Conexión</p>
+
+        <div class="alert">
+            <strong>⚠️ Requisitos previos:</strong>
+            <p>1. Tener Gastroo Print Server instalado y ejecutándose en tu PC</p>
+            <p>2. El servidor debe estar corriendo en <code>localhost:9191</code></p>
+            <p>3. Tu dominio debe estar autorizado en la configuración del servidor</p>
+        </div>
+
+        <div class="status">
+            <span class="status-dot disconnected" id="statusDot"></span>
+            <span id="statusText">Desconectado del servidor local</span>
+        </div>
+
+        <div class="card">
+            <h3>1️⃣ Conexión</h3>
+            <button id="btnConnect">Conectar a Gastroo Print Server</button>
+            <button id="btnDisconnect" class="secondary" disabled>Desconectar</button>
+        </div>
+
+        <div class="card">
+            <h3>2️⃣ Impresión de Prueba</h3>
+            <textarea id="textArea" rows="4" placeholder="Escribe algo para imprimir...">Hola desde la aplicación de prueba!
+Este es un test de impresión directa.
+Integrado con Gastroo Print.</textarea>
+            <select id="printerSelect" disabled>
+                <option>Selecciona una impresora...</option>
+            </select>
+            <button id="btnGetPrinters" disabled>Obtener Impresoras</button>
+            <button id="btnPrint" disabled>🖨️ Imprimir Texto</button>
+        </div>
+
+        <div class="card">
+            <h3>3️⃣ Ticket Térmico de Ejemplo</h3>
+            <button id="btnPrintReceipt" disabled>🎫 Imprimir Ticket de Prueba</button>
+        </div>
+
+        <div class="card">
+            <h3>📋 Log de Eventos</h3>
+            <div id="log"></div>
+        </div>
+    </div>
+
+    <script src="gastroo-print-client.js"></script>
+    <script>
+        // Inicializar cliente
+        const printer = new GastrooPrintClient({
+            onConnectionChange: (connected) => {
+                updateUI(connected);
+            }
+        });
+
+        // Referencias
+        const statusDot = document.getElementById('statusDot');
+        const statusText = document.getElementById('statusText');
+        const btnConnect = document.getElementById('btnConnect');
+        const btnDisconnect = document.getElementById('btnDisconnect');
+        const btnGetPrinters = document.getElementById('btnGetPrinters');
+        const btnPrint = document.getElementById('btnPrint');
+        const btnPrintReceipt = document.getElementById('btnPrintReceipt');
+        const printerSelect = document.getElementById('printerSelect');
+        const textArea = document.getElementById('textArea');
+        const logDiv = document.getElementById('log');
+
+        // Función de log
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.innerHTML = `<span class="log-time">${timestamp}</span>${message}`;
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        // Actualizar UI
+        function updateUI(connected) {
+            if (connected) {
+                statusDot.className = 'status-dot connected';
+                statusText.textContent = 'Conectado al servidor local';
+                btnConnect.disabled = true;
+                btnDisconnect.disabled = false;
+                btnGetPrinters.disabled = false;
+                btnPrint.disabled = false;
+                btnPrintReceipt.disabled = false;
+            } else {
+                statusDot.className = 'status-dot disconnected';
+                statusText.textContent = 'Desconectado del servidor local';
+                btnConnect.disabled = false;
+                btnDisconnect.disabled = true;
+                btnGetPrinters.disabled = true;
+                btnPrint.disabled = true;
+                btnPrintReceipt.disabled = true;
+                printerSelect.disabled = true;
+            }
+        }
+
+        // Event Listeners
+        btnConnect.addEventListener('click', async () => {
+            try {
+                log('Conectando al servidor Gastroo Print...');
+                await printer.connect();
+                log('✅ Conectado exitosamente', 'success');
+            } catch (error) {
+                log('❌ Error al conectar: ' + error.message, 'error');
+            }
+        });
+
+        btnDisconnect.addEventListener('click', () => {
+            printer.disconnect();
+            log('Desconectado');
+        });
+
+        btnGetPrinters.addEventListener('click', async () => {
+            try {
+                log('Obteniendo lista de impresoras...');
+                const response = await printer.getPrinters();
+
+                printerSelect.innerHTML = '<option>Impresora predeterminada</option>';
+                response.printers.forEach(p => {
+                    const option = document.createElement('option');
+                    option.value = p.name;
+                    option.textContent = `${p.name} ${p.is_default ? '(Predeterminada)' : ''}`;
+                    printerSelect.appendChild(option);
+                });
+
+                printerSelect.disabled = false;
+                log(`✅ ${response.printers.length} impresoras encontradas`, 'success');
+            } catch (error) {
+                log('❌ Error: ' + error.message, 'error');
+            }
+        });
+
+        btnPrint.addEventListener('click', async () => {
+            try {
+                const text = textArea.value;
+                if (!text.trim()) {
+                    log('❌ Escribe algo para imprimir', 'error');
+                    return;
+                }
+
+                log('Enviando a impresión...');
+                const selectedPrinter = printerSelect.value !== 'Impresora predeterminada'
+                    ? printerSelect.value
+                    : null;
+
+                await printer.printText(text, selectedPrinter);
+                log('✅ Texto enviado a impresión', 'success');
+            } catch (error) {
+                log('❌ Error al imprimir: ' + error.message, 'error');
+            }
+        });
+
+        btnPrintReceipt.addEventListener('click', async () => {
+            try {
+                log('Imprimiendo ticket de prueba...');
+
+                const receiptData = {
+                    restaurantName: 'RESTAURANTE DE PRUEBA',
+                    address: 'Dirección de Ejemplo 123',
+                    date: new Date().toLocaleDateString('es-CL'),
+                    time: new Date().toLocaleTimeString('es-CL'),
+                    orderNumber: Math.floor(Math.random() * 9999) + 1,
+                    items: [
+                        { quantity: 2, name: 'Hamburguesa Premium', price: 8990 },
+                        { quantity: 1, name: 'Papas Fritas Grandes', price: 3490 },
+                        { quantity: 2, name: 'Bebida 500ml', price: 2490 }
+                    ],
+                    openDrawer: false,
+                    printer: printerSelect.value !== 'Impresora predeterminada'
+                        ? printerSelect.value
+                        : null
+                };
+
+                receiptData.total = receiptData.items.reduce(
+                    (sum, item) => sum + (item.quantity * item.price), 0
+                );
+
+                await printer.printThermalReceipt(receiptData);
+                log('✅ Ticket enviado a impresión', 'success');
+            } catch (error) {
+                log('❌ Error al imprimir ticket: ' + error.message, 'error');
+            }
+        });
+
+        // Intento de conexión automática
+        window.addEventListener('load', async () => {
+            log('Página cargada. Intentando conectar...');
+            try {
+                await printer.connect();
+            } catch (error) {
+                log('ℹ️ Servidor no disponible. Haz clic en "Conectar" cuando esté listo.', 'info');
+            }
+        });
+    </script>
+</body>
+</html>
