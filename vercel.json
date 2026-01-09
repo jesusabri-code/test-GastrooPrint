@@ -1,11 +1,4 @@
 {
-  "version": 2,
-  "routes": [
-    {
-      "src": "/gastroo-print-client.js",
-      "headers": {
-        "Content-Type": "application/javascript"
-      }
-    }
-  ]
+  "cleanUrls": true,
+  "trailingSlash": false
 }
